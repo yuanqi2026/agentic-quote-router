@@ -1,0 +1,55 @@
+{
+  "brand": "Quote Router",
+  "networks": [
+    {
+      "name": "quote_router",
+      "front_man": "quote_router_assistant",
+      "hocon": "./quote_router.network.json",
+      "description": "A browser based agent network that turns one service request into comparable quotes from independent provider agents.",
+      "tags": ["agentified-website", "service-routing", "quoting"],
+      "sample_queries": [
+        "Ask three provider agents for a cleaning quote in 98109 next Tuesday.",
+        "Compare the current offers by total price and earliest window.",
+        "Book the best fitting provider for Alex at alex@example.com."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This first version keeps provider agents in one public network; later versions can link independent provider websites after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "quote_router",
+    "front_man": "quote_router_assistant",
+    "available": false,
+    "reason": "Static site; provider actions are browser-local demo operations."
+  },
+  "theme": { "primary": "#147d75" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "quote_router", "front_man": "quote_router_assistant", "aliases": ["quote_router", "quote_router_assistant"], "url": "quote_router" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": ["get_quote_state", "request_quotes", "compare_quotes", "book_provider"]
+  }
+}

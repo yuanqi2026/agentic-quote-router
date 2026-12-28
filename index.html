@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Agentic Quote Router connects one service request to a network of transparent provider agents." />
+    <title>Quote Router | Open Agentic Web</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Quote Router home">
+        <span class="brand-mark" aria-hidden="true">QR</span>
+        <span>Quote Router</span>
+      </a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#request">New request</a>
+        <a href="#network">Agent network</a>
+        <a href="#assistant">Ask the router</a>
+      </nav>
+      <span class="protocol-badge">Open Agentic Web</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">PUBLIC AGENT NETWORK · MVP 0.3</p>
+          <h1 id="hero-title">One request.<br /><span>Many trusted quotes.</span></h1>
+          <p class="hero-lede">Quote Router turns a plain-language service request into comparable offers from independent provider agents. The visitor controls the request, the model, and every booking.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#request">Build a request <span aria-hidden="true">↗</span></a>
+            <button class="button button-quiet" id="demo-request" type="button">Run demo request</button>
+          </div>
+          <div class="hero-note"><span class="status-dot"></span><span>Browser runtime active · no server-side model required</span></div>
+        </div>
+        <div class="hero-network" aria-label="Quote Router network preview">
+          <div class="network-orbit orbit-one"></div>
+          <div class="network-orbit orbit-two"></div>
+          <div class="network-line line-a"></div>
+          <div class="network-line line-b"></div>
+          <div class="network-line line-c"></div>
+          <div class="network-node node-router"><span>QR</span><b>Quote Router</b><small>front agent</small></div>
+          <div class="network-node node-clean"><span>CL</span><b>Cleanline</b><small>cleaning agent</small></div>
+          <div class="network-node node-hvac"><span>HV</span><b>Northstar HVAC</b><small>HVAC agent</small></div>
+          <div class="network-node node-plumb"><span>PF</span><b>Pipeform</b><small>plumbing agent</small></div>
+          <div class="network-caption"><strong>4 agents</strong><span>one consent boundary</span></div>
+        </div>
+      </section>
+
+      <section class="workspace" id="request" aria-labelledby="request-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">REQUEST INTAKE</p>
+            <h2 id="request-title">Describe the work once.</h2>
+          </div>
+          <p class="section-help">The router normalizes the request before any provider sees it.</p>
+        </div>
+        <div class="request-grid">
+          <form class="request-form" id="request-form">
+            <label>
+              Service type
+              <select id="service-type" name="serviceType">
+                <option value="cleaning">Cleaning</option>
+                <option value="hvac">HVAC / heating and cooling</option>
+                <option value="plumbing">Plumbing</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>
+                ZIP / postal code
+                <input id="postal-code" name="postalCode" inputmode="numeric" placeholder="98109" maxlength="12" required />
+              </label>
+              <label>
+                Preferred date
+                <input id="service-date" name="serviceDate" type="date" required />
+              </label>
+            </div>
+            <label>
+              What needs attention?
+              <textarea id="request-notes" name="notes" rows="4" placeholder="Example: recurring apartment cleaning, 2 bedrooms, weekday morning. Include the details providers need to quote accurately."></textarea>
+            </label>
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Request comparable quotes <span aria-hidden="true">→</span></button>
+              <span class="form-hint">Demo data only. No payment or booking is made.</span>
+            </div>
+          </form>
+
+          <aside class="request-summary" aria-label="Request lifecycle">
+            <div class="summary-head"><span>REQUEST LIFECYCLE</span><span class="live-pill"><i></i> live</span></div>
+            <ol class="lifecycle">
+              <li class="active"><span>01</span><div><strong>Normalize</strong><small>Convert free text into shared fields.</small></div></li>
+              <li><span>02</span><div><strong>Ask provider agents</strong><small>Each agent sees only the normalized request.</small></div></li>
+              <li><span>03</span><div><strong>Compare</strong><small>Show price, window, scope and confidence.</small></div></li>
+              <li><span>04</span><div><strong>Confirm</strong><small>A booking always waits for your approval.</small></div></li>
+            </ol>
+            <div class="privacy-note"><span aria-hidden="true">◉</span><p><b>Visitor controlled.</b> Your model key stays in this browser. Provider calls require explicit consent.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="quotes-section" id="network" aria-labelledby="quotes-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LIVE QUOTE BOARD</p>
+            <h2 id="quotes-title">Provider agents respond in parallel.</h2>
+          </div>
+          <div class="quote-meta"><span class="status-dot"></span><span id="quote-status">Waiting for a request</span></div>
+        </div>
+        <div class="quote-board" id="quote-board">
+          <article class="empty-state" id="empty-quotes">
+            <div class="empty-icon" aria-hidden="true">+</div>
+            <h3>No quotes yet</h3>
+            <p>Submit a request to see how the agent network turns one brief into comparable offers.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="assistant-section" id="assistant" aria-labelledby="assistant-title">
+        <div class="assistant-heading">
+          <div>
+            <p class="eyebrow">FRONT AGENT</p>
+            <h2 id="assistant-title">Ask Quote Router</h2>
+            <p>Use your own OpenAI-compatible, OpenRouter, or Otari key in the settings panel. The runtime runs in this tab and exposes only the actions below.</p>
+          </div>
+          <div id="assistant-status" class="assistant-status"><span class="status-dot"></span>Loading browser runtime…</div>
+        </div>
+        <div id="agent-app" class="agent-app" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div><strong>Quote Router</strong><span>Open-source agentic service network</span></div>
+      <div class="footer-links"><a href="agent-manifest.json">agent-manifest.json</a><a href="quote_router.network.json">network description</a><a href="README.md">project notes</a></div>
+    </footer>
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </body>
+</html>
